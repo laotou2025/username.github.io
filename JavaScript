@@ -1,0 +1,72 @@
+// 显示欢迎信息
+function showWelcome() {
+    const messages = [
+        "欢迎来到我的网站！",
+        "很高兴见到你！",
+        "感谢你的访问！",
+        "网站正在建设中...",
+        "祝你今天愉快！"
+    ];
+    
+    const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+    document.getElementById('welcome-message').textContent = randomMessage;
+}
+
+// 表单提交处理
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    const name = formData.get('name') || '用户';
+    
+    alert(`感谢 ${name} 的留言！我会尽快回复你。`);
+    this.reset();
+});
+
+// 滚动时导航栏效果
+window.addEventListener('scroll', function() {
+    const header = document.querySelector('header');
+    if (window.scrollY > 100) {
+        header.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+    } else {
+        header.style.backgroundColor = '#fff';
+    }
+});
+
+// 平滑滚动
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+            window.scrollTo({
+                top: targetElement.offsetTop - 80,
+                behavior: 'smooth'
+            });
+        }
+    });
+});
+
+// 页面加载完成后的效果
+window.addEventListener('DOMContentLoaded', function() {
+    console.log('网站加载完成！');
+    
+    // 添加淡入效果
+    const sections = document.querySelectorAll('.section');
+    sections.forEach(section => {
+        section.style.opacity = '0';
+        section.style.transform = 'translateY(20px)';
+        section.style.transition = 'opacity 0.5s, transform 0.5s';
+    });
+    
+    setTimeout(() => {
+        sections.forEach(section => {
+            section.style.opacity = '1';
+            section.style.transform = 'translateY(0)';
+        });
+    }, 300);
+});
